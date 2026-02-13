@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Valentine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.25);
+      padding: 30px 24px;
+      border-radius: 20px;
+      max-width: 350px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 { margin-bottom: 10px; font-size: 28px; }
+    p { font-size: 16px; line-height: 1.6; }
+
+    .heart {
+      font-size: 48px;
+      animation: pulse 1.5s infinite;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 20px;
+      position: relative;
+    }
+
+    button {
+      background: white;
+      color: #ff4d6d;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: 600;
+      min-width: 90px;
+    }
+
+    button:hover { transform: scale(1.05); }
+
+    .no-btn {
+      background: rgba(255,255,255,0.85);
+      color: #444;
+      position: relative;
+    }
+
+    /* Popup */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+
+    .popup {
+      background: white;
+      color: #333;
+      border-radius: 16px;
+      padding: 12px;
+      max-width: 90%;
+      width: 320px;
+      animation: pop 0.4s ease-out;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      z-index: 6;
+    }
+
+    .popup img {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .close-btn {
+      margin-top: 10px;
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 600;
+      width: 100%;
+    }
+
+    /* Floating hearts */
+    .float-heart {
+      position: fixed;
+      bottom: -40px;
+      font-size: 22px;
+      animation: floatUp 4s linear forwards;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.6); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 8px;
+      height: 14px;
+      background: white;
+      opacity: 0.9;
+      animation: confettiFall 2.5s linear forwards;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="heart">❤️</div>
+    <h1>Will You Be My Valentine?</h1>
+    <p>
+      Hey <strong>Hiyabey</strong>,<br><br>
+      From the moment you came into my life, everything felt warmer and brighter.  
+      You’re my favorite person, my safe place, and my biggest smile.  
+      I choose you today, tomorrow, and every day after that.  
+      Will you be my Valentine?
+    </p>
+    <p style="margin-top: 10px;">— From <strong>Yohanes</strong></p>
+
+    <div class="buttons">
+      <button onclick="yesClicked()">Yes 💖</button>
+      <button class="no-btn" id="noBtn" onclick="noClicked()">No 🙈</button>
+    </div>
+  </div>
+
+  <!-- Popup -->
+  <div class="overlay" id="overlay">
+    <div class="popup">
+      <img src="https://i.postimg.cc/BbTF2wTN/B5B778A6-5A01-4563-93C2-24B7843B532F.png" alt="Us (Cartoon)" />
+      <button class="close-btn" onclick="closePopup()">Close 💞</button>
+    </div>
+  </div>
+
+  <script>
+    const funnyPopups = [
+      "Nice try 😏 That button is broken!",
+      "Error 404: No not found 😂",
+      "You clicked No… but your heart clicked Yes 💘",
+      "System override: You’re my Valentine now 😎",
+      "That was cute, try again 😜",
+      "Hmm… I’ll pretend I didn’t see that 😌"
+    ];
+
+    // Floating hearts loop
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "float-heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.textContent = "❤️";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }, 600);
+
+    function yesClicked() {
+      document.getElementById("overlay").style.display = "flex";
+      launchConfetti(40);
+    }
+
+    function closePopup() {
+      document.getElementById("overlay").style.display = "none";
+    }
+
+    function noClicked() {
+      const random = funnyPopups[Math.floor(Math.random() * funnyPopups.length)];
+      alert(random);
+    }
+
+    // No button runs away
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseenter", () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 120 - 60;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    // Confetti generator
+    function launchConfetti(count) {
+      for (let i = 0; i < count; i++) {
+        const confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.background = `hsl(${Math.random() * 360}, 80%, 60%)`;
+        confetti.style.animationDuration = 2 + Math.random() * 2 + "s";
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 4000);
+      }
+    }
+  </script>
+</body>
+</html>
